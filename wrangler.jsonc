@@ -1,0 +1,23 @@
+{
+  // Cloudflare settings. The Worker name must match the project name in the dashboard.
+  "name": "snakeverse",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-06-01",
+
+  // everything in public/ is the website
+  "assets": { "directory": "./public" },
+
+  // one Durable Object per arena (SQLite class type works on the free plan)
+  "durable_objects": { "bindings": [{ "name": "ARENA", "class_name": "Arena" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Arena"] }],
+
+  "observability": { "enabled": true },
+
+  "vars": {
+    "MAX_ROOMS": "2",
+    "MAX_PLAYERS_PER_ROOM": "30",
+    "BOTS": "10",
+    "FOOD": "3500",
+    "LOCATION_HINT": "apac"
+  }
+}

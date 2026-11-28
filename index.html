@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' ws: wss:; img-src 'self' data:">
+  <meta name="theme-color" content="#070a1a">
+  <meta name="description" content="SNAKEVERSE - free online multiplayer snake arena. Type a nickname and play.">
+  <title>SNAKEVERSE – Multiplayer Snake Arena</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- main menu -->
+  <main id="menu" class="overlay">
+    <form id="joinForm" class="panel" autocomplete="off">
+      <h1 class="logo">SNAKE<span>VERSE</span></h1>
+      <p class="tag">Live multiplayer arena · <b id="menuOnline">0</b> online</p>
+
+      <label for="nick">Nickname</label>
+      <input id="nick" type="text" maxlength="16" placeholder="Enter your nickname" spellcheck="false">
+
+      <label>Snake skin <em id="skinName"></em></label>
+      <div id="skins" class="skins"></div>
+
+      <button id="play" type="submit" class="primary">PLAY NOW</button>
+      <p id="menuStatus" class="status" role="status">Connecting to server…</p>
+      <p class="help">Mouse or touch to steer · Hold click, Space or ⚡ to boost · Scroll or +/− to zoom · Esc for menu</p>
+    </form>
+  </main>
+
+  <!-- in game -->
+  <div id="hud" class="hidden">
+    <section class="card stats">
+      <div class="big" id="score">0</div>
+      <div class="row"><span>Rank</span><b id="rank">–</b></div>
+      <div class="row"><span>Length</span><b id="length">0</b></div>
+      <div class="row"><span>Kills</span><b id="kills">0</b></div>
+    </section>
+
+    <section class="card board">
+      <h2>LEADERBOARD</h2>
+      <ol id="leaders"></ol>
+    </section>
+
+    <div class="topbar">
+      <span class="chip"><i class="dot"></i><b id="online">0</b> online</span>
+      <span class="chip" id="ping">– ms</span>
+    </div>
+
+    <div class="tools">
+      <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+      <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+      <button type="button" id="mute" aria-label="Toggle sound">🔊</button>
+      <button type="button" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+
+    <canvas id="minimap" width="300" height="300"></canvas>
+
+    <div class="energy">
+      <span>BOOST</span>
+      <div class="bar"><div id="energyFill"></div></div>
+    </div>
+
+    <button type="button" id="boostBtn" aria-label="Boost">⚡</button>
+    <div id="joy" class="hidden"><div id="knob"></div></div>
+  </div>
+
+  <div id="toast" class="hidden" role="status"></div>
+  <div id="banner" class="hidden">Connection lost. Reconnecting…</div>
+
+  <!-- in-game menu -->
+  <div id="pause" class="overlay dim hidden">
+    <div class="panel small">
+      <h2>MENU</h2>
+      <p class="warn">This is a live arena, so your snake keeps moving.</p>
+      <button type="button" id="resume" class="primary">Resume</button>
+      <button type="button" id="leave">Leave arena</button>
+    </div>
+  </div>
+
+  <!-- death screen -->
+  <div id="death" class="overlay dim hidden">
+    <div class="panel small">
+      <h2 id="deathTitle">YOU DIED</h2>
+      <p id="deathBy"></p>
+      <dl id="deathStats">
+        <div><dt>Score</dt><dd id="dScore">0</dd></div>
+        <div><dt>Length</dt><dd id="dLength">0</dd></div>
+        <div><dt>Kills</dt><dd id="dKills">0</dd></div>
+        <div><dt>Food</dt><dd id="dFood">0</dd></div>
+        <div><dt>Survived</dt><dd id="dTime">0s</dd></div>
+      </dl>
+      <button type="button" id="again" class="primary">Play again</button>
+      <button type="button" id="home">Main menu</button>
+    </div>
+  </div>
+
+  <script src="multiplayer.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
